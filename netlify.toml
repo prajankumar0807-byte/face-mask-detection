@@ -1,2 +1,11 @@
 [build]
   publish = "public"
+
+# Visitors to the home page go straight to the running Gradio app.
+# When the app gets a new link, change it here and in public/about.html.
+# Status 302 (temporary) stops browsers from remembering an old link.
+[[redirects]]
+  from = "/"
+  to = "https://1c6798cd6ee3926eca.gradio.live/"
+  status = 302
+  force = true
