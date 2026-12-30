@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Face Mask Detection System</title>
+<meta name="description" content="Detects whether people in a photo or video are wearing a face mask, not wearing one, or wearing it incorrectly. Built with YOLO11.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 11V3h8M21 3h8v8M29 21v8h-8M11 29H3v-8' fill='none' stroke='%23087a5b' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14251f;--soft:#4b5f57;--paper:#eef4f1;--line:#c4d3cc;--ok:#087a5b;--no:#c2362b;--off:#a35f00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main,footer{max-width:68rem;margin:auto;padding:0 1.5rem}
+.hero{padding:clamp(2.5rem,8vw,6rem) 0 3rem}
+h1{font-size:clamp(2.3rem,6.5vw,4.6rem);line-height:1.04;letter-spacing:-.035em;margin:0;max-width:14ch;text-wrap:balance}
+.lead{max-width:36rem;font-size:1.2rem;color:var(--soft);margin:1.5rem 0 2rem}
+.btn{display:inline-block;background:var(--ok);color:#fff;font-weight:650;padding:.9rem 1.5rem;text-decoration:none;border-radius:4px}
+.btn:hover{background:#065f47}
+a{color:var(--ok)}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{max-width:36rem;color:var(--soft);font-size:.95rem;margin:1rem 0 0}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;list-style:none;margin:0;padding:0}
+.faces svg{display:block;width:100%;border:3px solid var(--c);background:#fff}
+.tag{display:inline-block;background:var(--c);color:#fff;font-weight:650;padding:.2rem .7rem}
+.faces p{margin:.6rem 0 0;color:var(--soft)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:4rem 0}
+h2{font-size:1.5rem;letter-spacing:-.015em;margin:0 0 .75rem}
+.info p,.info ul{margin:0 0 1rem}
+.info ul{padding-left:1.2rem}
+footer{border-top:1px solid var(--line);padding-block:1.5rem 2.5rem;color:var(--soft)}
+@media(max-width:42rem){.faces,.info{grid-template-columns:1fr}.info{gap:2rem}.faces svg{max-height:15rem}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>Smart face mask detection</h1>
+    <p class="lead">Upload a photo or video, or use your webcam for a photo. The YOLO11 model finds each face and marks how the mask is worn.</p>
+    <!-- Change this address when the Gradio app gets a new link. -->
+    <a class="btn" href="https://1c6798cd6ee3926eca.gradio.live/" target="_blank" rel="noopener">Open the detector</a>
+    <p class="note">The detector opens in a new tab. It runs on a temporary server, so if it doesn't load, the current session has ended.</p>
+  </section>
+
+  <ul class="faces" aria-label="What the model detects">
+    <li style="--c:var(--ok)"><span class="tag">Mask</span>
+      <svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="92" rx="52" ry="68" fill="#d9a781"/><path d="M46 84Q44 18 100 18t54 66Q140 50 100 50T46 84" fill="#2c2623"/><circle cx="80" cy="82" r="5"/><circle cx="120" cy="82" r="5"/><path d="M49 96 62 104M151 96 138 104" stroke="#7fb5c4" stroke-width="3"/><path d="M58 102Q100 88 142 102L138 136Q100 172 62 136Z" fill="#9fd0dd"/><path d="M64 116H136M66 128H134" stroke="#7fb5c4" stroke-width="2"/></svg>
+      <p>Nose and mouth are covered.</p></li>
+    <li style="--c:var(--no)"><span class="tag">No mask</span>
+      <svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="92" rx="52" ry="68" fill="#8d5a3c"/><path d="M46 84Q44 18 100 18t54 66Q140 50 100 50T46 84" fill="#1d1816"/><circle cx="80" cy="82" r="5"/><circle cx="120" cy="82" r="5"/><path d="M100 88 94 108H104M84 128Q100 138 116 128" fill="none" stroke="#4e2d1b" stroke-width="3" stroke-linecap="round"/></svg>
+      <p>The face is uncovered.</p></li>
+    <li style="--c:var(--off)"><span class="tag">Incorrect mask</span>
+      <svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="92" rx="52" ry="68" fill="#edc4a2"/><path d="M46 84Q44 18 100 18t54 66Q140 50 100 50T46 84" fill="#7a4a26"/><circle cx="80" cy="82" r="5"/><circle cx="120" cy="82" r="5"/><path d="M100 86 94 106H104" fill="none" stroke="#a87350" stroke-width="3" stroke-linecap="round"/><path d="M49 104 62 120M151 104 138 120" stroke="#7fb5c4" stroke-width="3"/><path d="M60 118Q100 108 140 118L134 146Q100 176 66 146Z" fill="#9fd0dd"/><path d="M65 130H135M68 141H132" stroke="#7fb5c4" stroke-width="2"/></svg>
+      <p>A mask is on, but not worn properly.</p></li>
+  </ul>
+
+  <section class="info">
+    <div>
+      <h2>In the app</h2>
+      <ul>
+        <li>Check a photo from a file or your webcam</li>
+        <li>Process a video and get an annotated copy</li>
+        <li>See running totals for each class</li>
+        <li>Download results as Excel or PDF</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How it was trained</h2>
+      <p>A YOLO11 nano model was trained on the public <a href="https://www.kaggle.com/datasets/andrewmvd/face-mask-detection">Face Mask Detection dataset</a> from Kaggle, with 80% of images for training, 10% for validation and 10% for testing.</p>
+      <p><a href="https://github.com/prajankumar0807-byte/face-mask-detection">View the source code on GitHub</a></p>
+    </div>
+  </section>
+</main>
+<footer>Photos and videos you upload are sent to the detector's server, not to this website.</footer>
+</body>
+</html>

@@ -7,7 +7,15 @@ Original file is located at
     https://colab.research.google.com/drive/15Io3uK7ZquLnt7JqMPWSQEHoWQv5Pv8M
 """
 
-!pip install -q ultralytics kagglehub gradio opencv-python-headless pandas openpyxl reportlab pyyaml
+import subprocess
+import sys
+
+# Plain-Python equivalent of the notebook's "!pip install" line.
+subprocess.check_call([
+    sys.executable, "-m", "pip", "install", "-q",
+    "ultralytics", "kagglehub", "gradio", "opencv-python-headless",
+    "pandas", "openpyxl", "reportlab", "pyyaml"
+])
 
 import os
 import cv2
@@ -24,6 +32,7 @@ from pathlib import Path
 from ultralytics import YOLO
 from datetime import datetime
 from google.colab import files
+from IPython.display import display
 
 print("Downloading Kaggle dataset...")
 
